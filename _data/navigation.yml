@@ -12,9 +12,6 @@ main:
   - title: "Publications"
     url: "/#-publications"
 
-  - title: "Education"
-    url: "/#-education"
-
   # - title: "Invited Talks"
   #   url: "/#-invited-talks"
 
@@ -23,3 +20,6 @@ main:
 
   - title: "Service"
     url: "/#-service"
+
+  - title: "Education"
+    url: "/#-education"
