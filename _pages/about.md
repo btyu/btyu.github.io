@@ -115,6 +115,7 @@ I also have experience in natural language processing, information extraction, m
 # 🔥 News
 <div id="news-list" markdown="1">
 
+- 2026.10: Check out our new preprint [MoLRSI](#pub-molrsi), a recursive self-improving AI agent for molecular discovery.
 - 2026.09: Our paper [PhenoAIR](#pub-phenoair) on agentic mechanism of action prediction from Cell Painting profiles is accepted to NeurIPS 2026 🎉.
 - 2026.01: Our paper [Holistic Agent Leaderboard (HAL)](#pub-hal) is accepted to ICLR 2026 🎉.
 - 2025.12: Check out our new preprint [SAGA](#pub-saga), an autonomous agent framework that automates objective function design for scientific discovery through a bi-level architecture.
@@ -156,13 +157,14 @@ I also have experience in natural language processing, information extraction, m
   <button class="keyword-btn" data-keyword="ai-science">AI for Science</button>
   <button class="keyword-btn" data-keyword="multimodal">Multimodal</button>
   <button class="keyword-btn" data-keyword="ai-music">AI Music</button>
-  <!-- <label class="first-author-label">
+  <label class="selected-toggle-label">
+    <span id="toggle-selected-text" class="toggle-text active">Selected</span>
     <span class="switch">
-      <input type="checkbox" id="firstAuthorToggle">
+      <input type="checkbox" id="showAllToggle">
       <span class="slider"></span>
     </span>
-    First Author Only
-  </label> -->
+    <span id="toggle-all-text" class="toggle-text">All</span>
+  </label>
 </div>
 
 <div id="no-publications-message">There is no such publication.</div>
@@ -170,8 +172,18 @@ I also have experience in natural language processing, information extraction, m
 <div id="publications">
   <ul>
 
+    <span class='anchor' id='pub-molrsi'></span>
+    <li class="publication" data-keywords="agent ai-science">
+      <h3>[Preprint 2026] MoLRSI: A Recursive Self-Improving AI agent for Molecular Discovery</h3>
+      <div class="authors">Yikun Zhang, Xiwei Cheng, Mingze Yuan, Yu Zhang, Brian Shim, Aarti Krishnan, Daniel Rosen, Kunyang Sun, Yingze Wang, Zhenfeng Deng, <strong>Botao Yu</strong>, Bingxu Liu, David Liu, Tianyu Liu, Yuanqi Du, Nir Hacohen, James J. Collins, Wengong Jin</div>
+      <div class="description">MoLRSI, an AI agent for molecular discovery that optimizes workflows and model architectures with persistent cross-task memory, recursively improving its own search policy. It improves the experimental hit rate in antibiotic discovery and yields experimentally validated binders in peptide-MHC design.</div>
+      <div class="links">
+        <a href="https://arxiv.org/abs/2610.39714">Paper</a>
+      </div>
+    </li>
+
     <span class='anchor' id='pub-frea'></span>
-    <li class="publication" data-keywords="evaluation ai-science" data-first-author="true">
+    <li class="publication" data-selected="true" data-keywords="evaluation ai-science">
       <h3>[Preprint 2026] FREA: A Multi-Source Expert Benchmark for Reaction Feasibility Verification</h3>
       <div class="authors"><strong>Botao Yu</strong>, Bo Zhou*, Daniel Adu-Ampratwum*, Frazier N. Baker, Ziru Chen, Reza Averly, Ye Liu, Wenhao Gao, Xia Ning, Huan Sun (* equal contribution)</div>
       <div class="description">FREA, an expert-labeled benchmark of 751 reactions that tests whether reaction feasibility verifiers, including LLMs and forward models, agree with chemists across different candidate sources.</div>
@@ -181,7 +193,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-phenoair'></span>
-    <li class="publication" data-keywords="agent ai-science" data-first-author="false">
+    <li class="publication" data-keywords="agent ai-science">
       <h3>[NeurIPS 2026] From Retrieval to Reasoning: Agentic Mechanism Prediction from Cell Painting Profiles</h3>
       <div class="authors">Jiayuan Chen, <strong>Botao Yu</strong>, Tianyu Liu, Thai-Hoang Pham, Meng Wu, Ping Zhang</div>
       <div class="description">A multi-agent framework that predicts mechanism of action from Cell Painting profiles by reasoning over retrieved neighbors as uncertain evidence, instead of directly trusting nearest-neighbor matches.</div>
@@ -191,7 +203,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-sciagentarena'></span>
-    <li class="publication" data-keywords="agent evaluation ai-science" data-first-author="false">
+    <li class="publication" data-keywords="agent evaluation ai-science">
       <h3>[Preprint 2026] Benchmarking AI Agents for Addressing Scientific Challenges Across Scales</h3>
       <div class="authors">Tianyu Liu, Allen Xin Wang, Antonia Panescu, Lisa Xinyi Chen, Wenxin Long, Xinyu Wei, Yueqian Jing, Ziyao Zeng, Jihang Chen, Sihan Jiang, Ziqing Wang, Siyi Gu, Siyu Chen, Xinyang Hu, Haoran Shao, Leqi Xu, Wangjie Zheng, Zhiyuan Cao, Ada Fang, <strong>Botao Yu</strong>, Kunyang Sun, Rex Ying, Arman Cohan, Qingyu Chen, Lingzhou Xue, Kaize Ding, Yuanqi Du, Wengong Jin, Zhuoran Yang, Marinka Zitnik, James Zou, Hua Xu, Hongyu Zhao</div>
       <div class="description">SciAgentArena, an interactive benchmark of ~200 real-world research tasks across scientific domains. Current agents handle well-specified data analysis but struggle with novel insights and open-ended exploration.</div>
@@ -202,7 +214,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-armor'></span>
-    <li class="publication" data-keywords="agent ai-science" data-first-author="false">
+    <li class="publication" data-keywords="agent ai-science">
       <h3>[Preprint 2026] ARMOR: An Agentic Framework for Reaction Feasibility Prediction via Adaptive Utility-aware Multi-tool Reasoning</h3>
       <div class="authors">Ye Liu, <strong>Botao Yu</strong>, Xinyi Ling, Daniel Adu-Ampratwum, Xia Ning</div>
       <div class="description">An agentic framework that combines multiple chemistry tools for reaction feasibility prediction by modeling each tool's utility and resolving conflicts between their predictions.</div>
@@ -212,7 +224,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-hygieia'></span>
-    <li class="publication" data-keywords="agent ai-science" data-first-author="false">
+    <li class="publication" data-keywords="agent ai-science">
       <h3>[Preprint 2026] A Versatile AI Agent for Rare Disease Diagnosis and Risk Gene Prioritization</h3>
       <div class="authors">Tianyu Liu, Wangjie Zheng, Rui Yang, Benny Kai Guo Loo, Hui Zhang, Jeffries Lauran, Jianlei Gu, <strong>Botao Yu</strong>, Weihao Xuan, Kexin Huang, Nan Liu, James Zou, Yonghui Jiang, Hua Xu, Hongyu Zhao</div>
       <div class="description">Hygieia, a multi-modal agent that integrates phenotypes, genetics, and clinical records for rare disease diagnosis and risk gene prioritization, outperforming physicians in expert-validated studies.</div>
@@ -222,7 +234,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-mmorf'></span>
-    <li class="publication" data-keywords="agent ai-science" data-first-author="false">
+    <li class="publication" data-keywords="agent ai-science">
       <h3>[Preprint 2026] MMORF: A Multi-agent Framework for Designing Multi-objective Retrosynthesis Planning Systems</h3>
       <div class="authors">Frazier N. Baker, Trieu Nguyen, Reza Averly, <strong>Botao Yu</strong>, Daniel Adu-Ampratwum, Huan Sun, Xia Ning</div>
       <div class="description">A modular framework for building and comparing multi-agent systems for multi-objective retrosynthesis planning that balances quality, safety, and cost.</div>
@@ -232,7 +244,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-saga'></span>
-    <li class="publication" data-keywords="agent ai-science" data-first-author="true">
+    <li class="publication" data-selected="true" data-keywords="agent ai-science">
       <h3>[Preprint 2025] Accelerating Scientific Discovery with Autonomous Goal-evolving Agents</h3>
       <div class="authors">Yuanqi Du*, <strong>Botao Yu</strong>*, Tianyu Liu*, Tony Shen*, Junwu Chen*, Jan G. Rittig*, Kunyang Sun*, Yikun Zhang*, Zhangde Song, Bo Zhou, Cassandra Masschelein, Yingze Wang, Haorui Wang, Haojun Jia, Chao Zhang, Hongyu Zhao, Martin Ester, Teresa Head-Gordon, Carla P. Gomes, Huan Sun, Chenru Duan, Philippe Schwaller, Wengong Jin (* equal contribution)</div>
       <div class="description">SAGA, an agentic framework that automates objective design for scientific discovery: LLM agents iteratively propose and refine objectives while an inner loop optimizes solutions against them.</div>
@@ -242,7 +254,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-sde'></span>
-    <li class="publication" data-keywords="agent evaluation ai-science" data-first-author="true">
+    <li class="publication" data-selected="true" data-keywords="agent evaluation ai-science">
       <h3>[Preprint 2025] Evaluating Large Language Models in Scientific Discovery</h3>
       <div class="authors">Zhangde Song*, Jieyu Lu*, Yuanqi Du*, <strong>Botao Yu</strong>*, Thomas M. Pruyn*, Yue Huang*, Kehan Guo*, Xiuzhe Luo*, Yuanhao Qu*, Yi Qu, Yinkai Wang, Haorui Wang, Jeff Guo, Jingru Gan, Parshin Shojaee, Di Luo, Andres M Bran, Gen Li, Qiyuan Zhao, Shao-Xiong Lennon Luo, Yuxuan Zhang, Xiang Zou, Wanru Zhao, Yifan F. Zhang, Wucheng Zhang, Shunan Zheng, Saiyang Zhang, Sartaaj Takrim Khan, Mahyar Rajabi-Kochi, Samantha Paradi-Maropakis, Tony Baltoiu, Fengyu Xie, Tianyang Chen, Kexin Huang, Weiliang Luo, Meijing Fang, Xin Yang, Lixue Cheng, Jiajun He, Soha Hassoun, Xiangliang Zhang, Wei Wang, Chandan K. Reddy, Chao Zhang, Zhiling Zheng, Mengdi Wang, Le Cong, Carla P. Gomes, Chang-Yu Hsieh, Aditya Nandy, Philippe Schwaller, Heather J. Kulik, Haojun Jia, Huan Sun, Seyed Mohamad Moosavi, Chenru Duan (* equal contribution)</div>
       <div class="description">A scenario-grounded benchmark that evaluates LLMs on scientific discovery across biology, chemistry, materials, and physics, at both the question level and the research-project level.</div>
@@ -253,7 +265,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-hal'></span>
-    <li class="publication" data-keywords="agent evaluation" data-first-author="false">
+    <li class="publication" data-keywords="agent evaluation">
       <h3>[ICLR 2026] Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation</h3>
       <div class="authors">Sayash Kapoor, Benedikt Stroebl, Peter Kirgis, Nitya Nadgir, Zachary S Siegel, Boyi Wei, Tianci Xue, Ziru Chen, Felix Chen, Saiteja Utpala, Franck Ndzomga, Dheeraj Oruganty, Sophie Luskin, Kangheng Liu, <strong>Botao Yu</strong>, Amit Arora, Dongyoon Hahm, Harsh Trivedi, Huan Sun, Juyong Lee, Tengjun Jin, Yifan Mai, Yifei Zhou, Yuxuan Zhu, Rishi Bommasani, Daniel Kang, Dawn Song, Peter Henderson, Yu Su, Percy Liang, Arvind Narayanan</div>
       <div class="description">A standardized infrastructure for AI agent evaluation, with a parallel evaluation harness and three-dimensional analysis across models, scaffolds, and benchmarks.</div>
@@ -265,7 +277,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-larc'></span>
-    <li class="publication" data-keywords="agent ai-science" data-first-author="false">
+    <li class="publication" data-selected="true" data-keywords="agent ai-science">
       <h3>[AIAS 2025] LARC: Towards Human-level Constrained Retrosynthesis Planning through an Agentic Framework</h3>
       <div class="award">🏆 Best Paper Award at AIAS 2025</div>
       <div class="authors">Frazier N. Baker, Daniel Adu-Ampratwum, Reza Averly, <strong>Botao Yu</strong>, Huan Sun, Xia Ning</div>
@@ -277,7 +289,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-m2w2'></span>
-    <li class="publication" data-keywords="agent evaluation multimodal" data-first-author="false">
+    <li class="publication" data-selected="true" data-keywords="agent evaluation multimodal">
       <h3>[NeurIPS 2025] Mind2Web 2: Evaluating Agentic Search with Agent-as-a-Judge</h3>
       <div class="authors">Boyu Gou*, Zanming Huang*, Yuting Ning*, Yu Gu, Michael Lin, Weijian Qi, Andrei Kopanev, <strong>Botao Yu</strong>, Bernal Jiménez Gutiérrez, Yiheng Shu, Chan Hee Song, Jiaman Wu, Shijie Chen, Hanane Nour Moussa, Tianshu Zhang, Jian Xie, Yifei Li, Tianci Xue, Zeyi Liao, Kai Zhang, Boyuan Zheng, Zhaowei Cai, Viktor Rozgic, Morteza Ziyadi, Huan Sun, Yu Su (* equal contribution)</div>
       <div class="description">A benchmark of 130 realistic, long-horizon agentic search tasks that require real-time web browsing and information synthesis, evaluated with agent-as-a-judge.</div>
@@ -291,7 +303,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
     
     <span class='anchor' id='pub-autosdt'></span>
-    <li class="publication" data-keywords="agent ai-science" data-first-author="false">
+    <li class="publication" data-selected="true" data-keywords="agent ai-science">
       <h3>[EMNLP 2025] AutoSDT: Scaling Data-Driven Discovery Tasks Toward Open Co-Scientists</h3>
       <div class="award">🏆 Best Paper Award at the LLM for Scientific Discovery workshop @ COLM 2025</div>
       <div class="authors">Yifei Li*, Hanane Nour Moussa*, Ziru Chen, Shijie Chen, <strong>Botao Yu</strong>, Mingyi Xue, Benjamin Burns, Tzu-Yao Chiu, Vishal Dey, Zitong Lu, Chen Wei, Qianheng Zhang, Tianyu Zhang, Song Gao, Xuhui Huang, Xia Ning, Nesreen K. Ahmed, Ali Payani, Huan Sun (* equal contribution)</div>
@@ -305,7 +317,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-taa'></span>
-    <li class="publication" data-keywords="" data-first-author="false">
+    <li class="publication" data-keywords="">
       <h3>[Preprint 2025] Probing Association Biases in LLM Moderation Over-Sensitivity</h3>
       <div class="authors">Yuxin Wang, <strong>Botao Yu</strong>, Ivory Yang, Saeed Hassanpour, Soroush Vosoughi</div>
       <div class="description">Shows that LLMs over-flag benign comments as toxic partly due to topic-level association biases, not just offensive keywords.</div>
@@ -315,7 +327,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-chemtoolagent'></span>
-    <li class="publication" data-keywords="agent ai-science" data-first-author="true">
+    <li class="publication" data-selected="true" data-keywords="agent ai-science">
       <h3>[NAACL 2025 Findings] ChemToolAgent: The Impact of Tools on Language Agents for Chemistry Problem Solving</h3>
       <div class="authors"><strong>Botao Yu</strong>, Frazier N. Baker*, Ziru Chen*, Garrett Herb, Boyu Gou, Daniel Adu-Ampratwum, Xia Ning, Huan Sun (* equal contribution)</div>
       <div class="description">A systematic study of when tools help language agents, using chemistry as a testbed: tools do not always help and can introduce new error modes. We also release ChemMCP, an MCP-compatible chemistry toolkit.</div>
@@ -328,7 +340,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-scienceagentbench'></span>
-    <li class="publication" data-keywords="agent evaluation ai-science">
+    <li class="publication" data-selected="true" data-keywords="agent evaluation ai-science">
       <h3>[ICLR 2025] ScienceAgentBench: Toward Rigorous Assessment of Language Agents for Data-Driven Scientific Discovery</h3>
       <div class="authors">Ziru Chen, Shijie Chen, Yuting Ning, Qianheng Zhang, Boshi Wang, <strong>Botao Yu</strong>, Yifei Li, Zeyi Liao, Chen Wei, Zitong Lu, Vishal Dey, Mingyi Xue, Frazier N. Baker, Benjamin Burns, Daniel Adu-Ampratwum, Xuhui Huang, Xia Ning, Song Gao, Yu Su, Huan Sun</div>
       <div class="description">A benchmark of 102 expert-validated tasks extracted from peer-reviewed publications for rigorously assessing language agents in data-driven scientific discovery.</div>
@@ -341,7 +353,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-mmmupro'></span>
-    <li class="publication" data-keywords="evaluation multimodal">
+    <li class="publication" data-selected="true" data-keywords="evaluation multimodal">
       <h3>[ACL 2025] MMMU-Pro: A More Robust Multi-discipline Multimodal Understanding Benchmark</h3>
       <div class="authors">Xiang Yue*, Tianyu Zheng*, Yuansheng Ni*, Yubo Wang, Kai Zhang, Shengbang Tong, Yuxuan Sun, Ming Yin, <strong>Botao Yu</strong>, Ge Zhang, Huan Sun, Yu Su, Wenhu Chen, Graham Neubig (* equal contribution)</div>
       <div class="description">A more robust version of MMMU featuring full-vision evaluation for multi-discipline multimodal understanding.</div>
@@ -353,7 +365,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-llasmol'></span>
-    <li class="publication" data-keywords="evaluation ai-science" data-first-author="true">
+    <li class="publication" data-selected="true" data-keywords="evaluation ai-science">
       <h3>[COLM 2024] LlaSMol: Advancing Large Language Models for Chemistry with a Large-Scale, Comprehensive, High-Quality Instruction Tuning Dataset</h3>
       <div class="authors"><strong>Botao Yu</strong>, Frazier N. Baker*, Ziqi Chen*, Xia Ning, Huan Sun (* equal contribution)</div>
       <div class="description">SMolInstruct, a large-scale, high-quality instruction tuning dataset for chemistry, and LlaSMol models trained on it that significantly outperform GPT-4 and Claude-3-Opus on chemistry tasks.</div>
@@ -368,7 +380,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-mmmu'></span>
-    <li class="publication" data-keywords="evaluation multimodal">
+    <li class="publication" data-selected="true" data-keywords="evaluation multimodal">
       <h3>[CVPR 2024 Oral] MMMU: A Massive Multi-discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI</h3>
       <div class="authors">Xiang Yue*, Yuansheng Ni*, Kai Zhang*, Tianyu Zheng*, Ruoqi Liu, Ge Zhang, Samuel Stevens, Dongfu Jiang, Weiming Ren, Yuxuan Sun, Cong Wei, <strong>Botao Yu</strong>, Ruibin Yuan, Renliang Sun, Ming Yin, Boyuan Zheng, Zhenzhu Yang, Yibo Liu, Wenhao Huang, Huan Sun*, Yu Su*, Wenhu Chen* (* core contributors)</div>
       <div class="description">A massive multi-discipline multimodal understanding and reasoning benchmark for expert AGI.</div>
@@ -381,7 +393,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-musecoco'></span>
-    <li class="publication" data-keywords="ai-music" data-first-author="true">
+    <li class="publication" data-selected="true" data-keywords="ai-music">
       <h3>[Preprint 2023] MuseCoco: Generating Symbolic Music from Text</h3>
       <div class="authors">Peiling Lu*, Xin Xu*, Chenfei Kang*, <strong>Botao Yu</strong>*, Chengyi Xing*, Xu Tan, Jiang Bian (* equal contribution)</div>
       <div class="description">A two-stage text-to-music generation system for creating symbolic music from textual descriptions.</div>
@@ -404,7 +416,7 @@ I also have experience in natural language processing, information extraction, m
     </li>
 
     <span class='anchor' id='pub-museformer'></span>
-    <li class="publication" data-keywords="ai-music" data-first-author="true">
+    <li class="publication" data-selected="true" data-keywords="ai-music">
       <h3>[NeurIPS 2022] Museformer: Transformer with Fine- and Coarse-Grained Attention for Music Generation</h3>
       <div class="authors"><strong>Botao Yu</strong>, Peiling Lu, Rui Wang, Wei Hu, Xu Tan, Wei Ye, Shikun Zhang, Tao Qin, Tie-Yan Liu</div>
       <div class="description">A Transformer with fine- and coarse-grained attention for modeling the structures of long music sequences.</div>
@@ -498,7 +510,7 @@ I also have experience in natural language processing, information extraction, m
 
 <div class="micro-text">Psst! 🔍 Kudos on your keen eye! Didn't expect anyone to notice this microscopic text. Since you've ventured this far, fancy embarking on a friendship adventure?</div>
 
-*Last updated: October 6, 2026*
+*Last updated: November 29, 2026*
 
 <style>
   #publications ul {
@@ -600,12 +612,23 @@ I also have experience in natural language processing, information extraction, m
     color: white;
   }
 
-  .first-author-label {
+  .selected-toggle-label {
     display: flex;
     align-items: center;
+    gap: 8px;
     margin-left: 15px;
     font-size: 14px;
     color: #333;
+    cursor: pointer;
+  }
+
+  .toggle-text {
+    color: #888;
+  }
+
+  .toggle-text.active {
+    color: #333;
+    font-weight: bold;
   }
 
   .switch {
@@ -613,7 +636,6 @@ I also have experience in natural language processing, information extraction, m
     display: inline-block;
     width: 50px;
     height: 24px;
-    margin-right: 10px;
   }
 
   .switch input {
@@ -821,7 +843,9 @@ document.addEventListener('DOMContentLoaded', function() {
   const publications = document.querySelectorAll('.publication');
   const allButton = document.querySelector('.keyword-btn[data-keyword="all"]');
   const noPublicationsMessage = document.getElementById('no-publications-message');
-  const firstAuthorToggle = document.getElementById('firstAuthorToggle');
+  const showAllToggle = document.getElementById('showAllToggle');
+  const selectedText = document.getElementById('toggle-selected-text');
+  const allText = document.getElementById('toggle-all-text');
 
   keywordButtons.forEach(button => {
     button.addEventListener('click', function() {
@@ -842,23 +866,41 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Only add event listener if the element exists
-  if (firstAuthorToggle) {
-    firstAuthorToggle.addEventListener('change', updatePublications);
+  showAllToggle.addEventListener('change', updatePublications);
+
+  // Jumping to a publication that is currently hidden (e.g. from News): switch to "All" first
+  function revealPublication(id) {
+    const anchor = document.getElementById(id);
+    const pub = anchor && anchor.nextElementSibling;
+    if (pub && pub.classList.contains('publication') && pub.style.display === 'none') {
+      showAllToggle.checked = true;
+      keywordButtons.forEach(btn => btn.classList.toggle('active', btn === allButton));
+      updatePublications();
+    }
   }
+
+  // Capture phase, so this runs before the smooth-scroll handler measures the target position
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest && e.target.closest('a[href^="#pub-"]');
+    if (link) {
+      revealPublication(link.getAttribute('href').slice(1));
+    }
+  }, true);
 
   function updatePublications() {
     const activeKeywords = Array.from(document.querySelectorAll('.keyword-btn.active'))
       .map(btn => btn.dataset.keyword);
-    const firstAuthorOnly = firstAuthorToggle ? firstAuthorToggle.checked : false;
+    const selectedOnly = !showAllToggle.checked;
+    selectedText.classList.toggle('active', selectedOnly);
+    allText.classList.toggle('active', !selectedOnly);
 
     let visibleCount = 0;
 
     publications.forEach(pub => {
       const pubKeywords = pub.dataset.keywords.split(' ');
-      const isFirstAuthor = pub.dataset.firstAuthor === 'true';
+      const isSelected = pub.dataset.selected === 'true';
       if ((activeKeywords.includes('all') || activeKeywords.some(k => pubKeywords.includes(k))) &&
-          (!firstAuthorOnly || isFirstAuthor)) {
+          (!selectedOnly || isSelected)) {
         pub.style.display = 'list-item';
         visibleCount++;
       } else {
