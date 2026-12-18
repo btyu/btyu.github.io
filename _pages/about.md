@@ -118,6 +118,7 @@ I also have experience in natural language processing, information extraction, m
 - 2026.12: Our paper [FREA](#pub-frea), a multi-source expert benchmark for reaction feasibility verification, is accepted to ICLR 2027 🎉.
 - 2026.10: Check out our new preprint [MoLRSI](#pub-molrsi), a recursive self-improving AI agent for molecular discovery.
 - 2026.09: Our paper [PhenoAIR](#pub-phenoair) on agentic mechanism of action prediction from Cell Painting profiles is accepted to NeurIPS 2026 🎉.
+- 2026.09: Our paper [SAGA](#pub-saga) is accepted to Nature Machine Intelligence 🎉.
 - 2026.01: Our paper [Holistic Agent Leaderboard (HAL)](#pub-hal) is accepted to ICLR 2026 🎉.
 - 2025.12: Check out our new preprint [SAGA](#pub-saga), an autonomous agent framework that automates objective function design for scientific discovery through a bi-level architecture.
 - 2025.12: Check out our new preprint [Scientific Discovery Evaluation (SDE)](#pub-sde), a scenario-grounded benchmark for evaluating LLMs in scientific discovery across biology, chemistry, materials, and physics.
@@ -246,7 +247,7 @@ I also have experience in natural language processing, information extraction, m
 
     <span class='anchor' id='pub-saga'></span>
     <li class="publication" data-selected="true" data-keywords="agent ai-science">
-      <h3>[Preprint 2025] Accelerating Scientific Discovery with Autonomous Goal-evolving Agents</h3>
+      <h3>[Nature Machine Intelligence 2026] Accelerating Scientific Discovery with Autonomous Goal-evolving Agents</h3>
       <div class="authors">Yuanqi Du*, <strong>Botao Yu</strong>*, Tianyu Liu*, Tony Shen*, Junwu Chen*, Jan G. Rittig*, Kunyang Sun*, Yikun Zhang*, Zhangde Song, Bo Zhou, Cassandra Masschelein, Yingze Wang, Haorui Wang, Haojun Jia, Chao Zhang, Hongyu Zhao, Martin Ester, Teresa Head-Gordon, Carla P. Gomes, Huan Sun, Chenru Duan, Philippe Schwaller, Wengong Jin (* equal contribution)</div>
       <div class="description">SAGA, an agentic framework that automates objective design for scientific discovery: LLM agents iteratively propose and refine objectives while an inner loop optimizes solutions against them.</div>
       <div class="links">
