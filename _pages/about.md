@@ -115,6 +115,7 @@ I also have experience in natural language processing, information extraction, m
 # 🔥 News
 <div id="news-list" markdown="1">
 
+- 2026.12: Our paper [FREA](#pub-frea), a multi-source expert benchmark for reaction feasibility verification, is accepted to ICLR 2027 🎉.
 - 2026.10: Check out our new preprint [MoLRSI](#pub-molrsi), a recursive self-improving AI agent for molecular discovery.
 - 2026.09: Our paper [PhenoAIR](#pub-phenoair) on agentic mechanism of action prediction from Cell Painting profiles is accepted to NeurIPS 2026 🎉.
 - 2026.01: Our paper [Holistic Agent Leaderboard (HAL)](#pub-hal) is accepted to ICLR 2026 🎉.
@@ -184,7 +185,7 @@ I also have experience in natural language processing, information extraction, m
 
     <span class='anchor' id='pub-frea'></span>
     <li class="publication" data-selected="true" data-keywords="evaluation ai-science">
-      <h3>[Preprint 2026] FREA: A Multi-Source Expert Benchmark for Reaction Feasibility Verification</h3>
+      <h3>[ICLR 2027] FREA: A Multi-Source Expert Benchmark for Reaction Feasibility Verification</h3>
       <div class="authors"><strong>Botao Yu</strong>, Bo Zhou*, Daniel Adu-Ampratwum*, Frazier N. Baker, Ziru Chen, Reza Averly, Ye Liu, Wenhao Gao, Xia Ning, Huan Sun (* equal contribution)</div>
       <div class="description">FREA, an expert-labeled benchmark of 751 reactions that tests whether reaction feasibility verifiers, including LLMs and forward models, agree with chemists across different candidate sources.</div>
       <div class="links">
@@ -510,7 +511,7 @@ I also have experience in natural language processing, information extraction, m
 
 <div class="micro-text">Psst! 🔍 Kudos on your keen eye! Didn't expect anyone to notice this microscopic text. Since you've ventured this far, fancy embarking on a friendship adventure?</div>
 
-*Last updated: November 29, 2026*
+*Last updated: December 17, 2026*
 
 <style>
   #publications ul {
