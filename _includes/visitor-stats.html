@@ -29,8 +29,13 @@
     o.pid = pid; o.vid = vid; o.u = location.href;
     if (n.webdriver) o.wd = 1;
     var b = JSON.stringify(o);
-    try { if (n.sendBeacon && n.sendBeacon(E, b)) return; } catch (e) {}
-    try { fetch(E, { method: 'POST', body: b, keepalive: true, mode: 'no-cors', credentials: 'omit' }); } catch (e) {}
+    // fetch + keepalive survives page unload like sendBeacon does. sendBeacon is only a fallback:
+    // it is a "ping" request, and EasyPrivacy (on by default in uBlock Origin, Brave, AdGuard)
+    // blocks every third-party ping ("*$ping,third-party").
+    if (w.fetch) {
+      try { fetch(E, { method: 'POST', body: b, keepalive: true, mode: 'no-cors', credentials: 'omit' })['catch'](function () {}); return; } catch (e) {}
+    }
+    try { if (n.sendBeacon) n.sendBeacon(E, b); } catch (e) {}
   }
 
   // Visible time and scroll depth, reported when the tab is hidden or closed
