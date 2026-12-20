@@ -1,16 +1,13 @@
 {% if site.visit_stats_endpoint and jekyll.environment == "production" %}
 <script>
-/* Self-hosted visitor stats: page view, visible time, outbound clicks -> Cloudflare Worker.
-   Open the site with ?notrack=1 to exclude this browser (?notrack=0 to undo). */
+/* Self-hosted visitor stats: page view, visible time, outbound clicks -> Cloudflare Worker. */
 (function () {
   var E = {{ site.visit_stats_endpoint | jsonify }};
   var w = window, d = document, n = navigator, ls = null;
   try { ls = w.localStorage; ls.setItem('_bt', '1'); ls.removeItem('_bt'); } catch (e) { ls = null; }
   function get(k) { try { return ls && ls.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { if (ls) ls.setItem(k, v); } catch (e) {} }
-  var opt = /[?&]notrack=([01])/.exec(location.search);
-  if (opt) { if (opt[1] === '1') set('_bnt', '1'); else { try { ls && ls.removeItem('_bnt'); } catch (e) {} } }
-  if (get('_bnt') === '1' || !w.JSON || !(w.crypto && w.crypto.getRandomValues)) return;
+  if (!w.JSON || !(w.crypto && w.crypto.getRandomValues)) return;
 
   function rid() {
     var a = new Uint8Array(12), s = '';
