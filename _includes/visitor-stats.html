@@ -1,0 +1,113 @@
+{% if site.visit_stats_endpoint and jekyll.environment == "production" %}
+<script>
+/* Self-hosted visitor stats: page view, visible time, outbound clicks -> Cloudflare Worker.
+   Open the site with ?notrack=1 to exclude this browser (?notrack=0 to undo). */
+(function () {
+  var E = {{ site.visit_stats_endpoint | jsonify }};
+  var w = window, d = document, n = navigator, ls = null;
+  try { ls = w.localStorage; ls.setItem('_bt', '1'); ls.removeItem('_bt'); } catch (e) { ls = null; }
+  function get(k) { try { return ls && ls.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { if (ls) ls.setItem(k, v); } catch (e) {} }
+  var opt = /[?&]notrack=([01])/.exec(location.search);
+  if (opt) { if (opt[1] === '1') set('_bnt', '1'); else { try { ls && ls.removeItem('_bnt'); } catch (e) {} } }
+  if (get('_bnt') === '1' || !w.JSON || !(w.crypto && w.crypto.getRandomValues)) return;
+
+  function rid() {
+    var a = new Uint8Array(12), s = '';
+    w.crypto.getRandomValues(a);
+    for (var i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2);
+    return s;
+  }
+  var vid = get('_bv'), isNew = 0, fs = +get('_bvf') || 0;
+  if (!vid || !/^[0-9a-f]{24}$/.test(vid)) { vid = rid(); isNew = 1; fs = Date.now(); set('_bv', vid); set('_bvf', String(fs)); }
+  var cnt = (+get('_bvc') || 0) + 1;
+  set('_bvc', String(cnt));
+  var pid = rid(), pvSent = false, queue = [];
+
+  function send(o) {
+    if (!pvSent && o.k !== 'pv') { queue.push(o); return; }
+    o.pid = pid; o.vid = vid; o.u = location.href;
+    if (n.webdriver) o.wd = 1;
+    var b = JSON.stringify(o);
+    try { if (n.sendBeacon && n.sendBeacon(E, b)) return; } catch (e) {}
+    try { fetch(E, { method: 'POST', body: b, keepalive: true, mode: 'no-cors', credentials: 'omit' }); } catch (e) {}
+  }
+
+  // Visible time and scroll depth, reported when the tab is hidden or closed
+  var vis = 0, since = 0, maxSc = 0, leaves = 0, lastVis = -1e9;
+  function scrollPct() {
+    var h = d.documentElement, b = d.body || {};
+    var top = w.pageYOffset || h.scrollTop || 0;
+    var max = Math.max(h.scrollHeight || 0, b.scrollHeight || 0) - (w.innerHeight || h.clientHeight || 0);
+    return max > 0 ? Math.min(100, Math.round(top / max * 100)) : 100;
+  }
+  function onScroll() { var s = scrollPct(); if (s > maxSc) maxSc = s; }
+  function leave() {
+    if (since) { vis += Date.now() - since; since = 0; }
+    if (leaves >= 8 || vis - lastVis < 1000) return;
+    lastVis = vis; leaves++;
+    send({ k: 'leave', dur: vis, sc: maxSc, n: leaves });
+  }
+
+  // Outbound links and file downloads (papers, code, slides, email ...)
+  function text(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function onClick(ev) {
+    if (ev.type === 'auxclick' && ev.button !== 1) return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.href || '';
+    if (!href || /^javascript:/i.test(href)) return;
+    var external = a.host !== location.host || !/^https?:$/.test(a.protocol);
+    var file = /\.(pdf|zip|bib|pptx?|docx?|tex)$/i.test(a.pathname || '');
+    if (!external && !file) return;
+    var box = a.closest('li.publication, .project-card, li');
+    var head = box && box.querySelector('h1, h2, h3, h4');
+    send({ k: 'click', h: href.slice(0, 1000), tx: (text(a) || a.title || '').slice(0, 160),
+           cx: (head ? text(head) : (box && box.tagName === 'LI' ? text(box) : '')).slice(0, 200) });
+  }
+
+  function hints(cb) {
+    var ua = n.userAgentData, done = false;
+    function fin(x) { if (!done) { done = true; cb(x); } }
+    if (!ua || !ua.getHighEntropyValues) return fin(null);
+    setTimeout(function () { fin({ platform: ua.platform, mobile: ua.mobile }); }, 500);
+    ua.getHighEntropyValues(['platformVersion', 'model', 'fullVersionList', 'architecture']).then(function (v) {
+      var brands = [];
+      for (var i = 0; i < (v.fullVersionList || []).length; i++) {
+        var b = v.fullVersionList[i];
+        if (!/not.?a.?brand/i.test(b.brand)) brands.push(b.brand + '/' + b.version);
+      }
+      fin({ platform: v.platform, pv: v.platformVersion, model: v.model, mobile: v.mobile, arch: v.architecture, brands: brands });
+    }, function () { fin({ platform: ua.platform, mobile: ua.mobile }); });
+  }
+
+  function start() {
+    since = d.visibilityState === 'visible' ? Date.now() : 0;
+    hints(function (ch) {
+      var o = {
+        k: 'pv', r: d.referrer, ti: d.title, sw: screen.width, sh: screen.height,
+        vw: w.innerWidth, vh: w.innerHeight, dpr: w.devicePixelRatio, cd: screen.colorDepth,
+        tp: n.maxTouchPoints, lang: n.language, langs: n.languages ? [].slice.call(n.languages, 0, 5) : undefined,
+        nw: isNew, fs: fs, c: cnt, vis: d.visibilityState,
+        ct: n.connection && n.connection.effectiveType
+      };
+      try { o.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+      if (ch) o.ch = ch;
+      send(o);
+      pvSent = true;
+      for (var i = 0; i < queue.length; i++) send(queue[i]);
+      queue = [];
+    });
+    d.addEventListener('visibilitychange', function () {
+      if (d.visibilityState === 'hidden') leave(); else if (!since) since = Date.now();
+    });
+    w.addEventListener('pagehide', leave);
+    w.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    d.addEventListener('click', onClick, true);
+    d.addEventListener('auxclick', onClick, true);
+  }
+  if (d.prerendering) d.addEventListener('prerenderingchange', start, { once: true }); else start();
+})();
+</script>
+{% endif %}

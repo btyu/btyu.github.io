@@ -14,6 +14,10 @@ google_scholar_stats_use_cdn : true
 # google analytics
 google_analytics_id      :  G-QF6SXECPB1
 
+# Self-hosted visitor stats: the Cloudflare Worker collect URL, e.g. https://site-api.<subdomain>.workers.dev/p
+# Leave empty to disable. The script is only emitted in production builds (GitHub Pages), not in `jekyll serve`.
+visit_stats_endpoint     : https://site-api.btyu.workers.dev/p
+
 # SEO Related
 google_site_verification :  eSwClU77YOeQHk98fX_kU4AAJ1TqB_JyLIhMsohNbXk  # get google_site_verification from https://search.google.com/search-console/about
 bing_site_verification   :  # get bing_site_verification from https://www.bing.com/webmasters/about

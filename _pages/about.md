@@ -506,10 +506,6 @@ I also have experience in natural language processing, information extraction, m
 
 </div>
 
-<div style="display: none;">
-  <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=pO-zmB9VKtOzgO_v1lPUBMt6xpXhTjMHs0kQoAR31aU&cl=ffffff&w=a"></script>
-</div>
-
 <div class="micro-text">Psst! 🔍 Kudos on your keen eye! Didn't expect anyone to notice this microscopic text. Since you've ventured this far, fancy embarking on a friendship adventure?</div>
 
 *Last updated: December 17, 2026*
