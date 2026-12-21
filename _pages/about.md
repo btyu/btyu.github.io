@@ -151,7 +151,7 @@ I also have experience in natural language processing, information extraction, a
 
 <button id="news-toggle" class="news-toggle-btn">Show all news ▼</button>
 
-# 📝 Publications
+# 📝 <span id="publications-title">Selected Publications</span> {#-publications}
 
 <div class="keyword-buttons">
   <button class="keyword-btn" data-keyword="all">All</button>
@@ -189,7 +189,7 @@ I also have experience in natural language processing, information extraction, a
     <li class="publication" data-selected="true" data-keywords="evaluation ai-science">
       <h3>[ICLR 2027] FREA: A Multi-Source Expert Benchmark for Reaction Feasibility Verification</h3>
       <div class="authors"><strong>Botao Yu</strong>, Bo Zhou*, Daniel Adu-Ampratwum*, Frazier N. Baker, Ziru Chen, Reza Averly, Ye Liu, Wenhao Gao, Xia Ning, Huan Sun (* equal contribution)</div>
-      <div class="description">FREA, an expert-labeled benchmark of 751 reactions that tests whether reaction feasibility verifiers, including LLMs and forward models, agree with chemists across different candidate sources.</div>
+      <div class="description">FREA, an expert-labeled benchmark that tests whether reaction feasibility verifiers, including LLMs and forward models, agree with chemists across different candidate sources.</div>
       <div class="links">
         <a href="https://arxiv.org/abs/2610.06614">Paper</a>
       </div>
@@ -845,6 +845,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const showAllToggle = document.getElementById('showAllToggle');
   const selectedText = document.getElementById('toggle-selected-text');
   const allText = document.getElementById('toggle-all-text');
+  const publicationsTitle = document.getElementById('publications-title');
 
   keywordButtons.forEach(button => {
     button.addEventListener('click', function() {
@@ -892,6 +893,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const selectedOnly = !showAllToggle.checked;
     selectedText.classList.toggle('active', selectedOnly);
     allText.classList.toggle('active', !selectedOnly);
+    publicationsTitle.textContent = selectedOnly ? 'Selected Publications' : 'Publications';
 
     let visibleCount = 0;
 
