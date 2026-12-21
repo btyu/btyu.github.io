@@ -151,7 +151,7 @@ I also have experience in natural language processing, information extraction, a
 
 <button id="news-toggle" class="news-toggle-btn">Show all news ▼</button>
 
-# 📝 <span id="publications-title">Selected Publications</span> {#-publications}
+<h1 id="-publications">📝 <span id="publications-title">Selected Publications</span></h1>
 
 <div class="keyword-buttons">
   <button class="keyword-btn" data-keyword="all">All</button>
