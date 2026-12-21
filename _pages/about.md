@@ -493,9 +493,13 @@ I also have experience in natural language processing, information extraction, a
 
   2023.08 - Now &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Columbus, Ohio, USA
 
+  Member of [OSU NLP Group](https://github.com/OSU-NLP-Group), advised by Prof. [Huan Sun](http://web.cse.ohio-state.edu/~sun.397/).
+
 - Master's student in Computer Science @ Nanjing University (南京大学)
 
   2019.09 - 2023.06 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Nanjing, Jiangsu, China
+
+  Member of [NJU Websoft Group](http://ws.nju.edu.cn/wiki/), advised by Prof. [Wei Hu](http://ws.nju.edu.cn/~whu).
 
 - Undergraduate student in Software Engineering @ Dalian University of Technology (大连理工大学)
 
