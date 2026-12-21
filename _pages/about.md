@@ -19,13 +19,13 @@ redirect_from:
 
 Hi, nice to meet you!
 
-I am Botao Yu (余博涛), a fourth-year PhD student at [The Ohio State University](https://www.osu.edu/), fortunately advised by Prof. [Huan Sun](http://web.cse.ohio-state.edu/~sun.397/). Previously, I earned my Master's degree at [Nanjing University](https://www.nju.edu.cn/en/).
+I am Botao Yu (余博涛), a fourth-year PhD student at [The Ohio State University](https://www.osu.edu/) and a member of the [OSU NLP Group](https://github.com/OSU-NLP-Group), fortunately advised by Prof. [Huan Sun](http://web.cse.ohio-state.edu/~sun.397/).
 
-My research focuses on **language agents**, **tool-integrated reasoning**, and **scientific discovery**. I build and evaluate agentic frameworks and systems for complex problem-solving, with expertise in agent architecture design, tool learning, and multi-level evaluation methodologies. I am particularly interested in developing LLM agents that can use/create tools to solve complex problems in both general and scientific domains.
+My research interest is **building reliable and generalizable LLM agents**, especially on agentic frameworks, task and synthetic data construction, and systematic evaluation. I use challenging domains, such as chemistry, scientific discovery, and web browsing, to identify agents' failure modes and develop solutions that transfer across applications.
 
-I also have experience in natural language processing, information extraction, music understanding and generation, and computational chemistry, which provides me with diverse perspectives and transferable skills for tackling new research challenges.
+I also have experience in natural language processing, information extraction, and music understanding and generation, which provides me with diverse perspectives and transferable skills for tackling new research challenges.
 
-🚀 Actively seeking a **research internship for summer 2027** on language agents, tool-integrated reasoning, and AI for science. Feel free to reach out via email!
+🚀 Actively seeking a **research internship for summer 2027** on LLM agents: frameworks, data, training, evaluation, and applications to scientific discovery. Feel free to reach out via email!
 
 
 # 🌟 Featured Projects
@@ -116,6 +116,7 @@ I also have experience in natural language processing, information extraction, m
 <div id="news-list" markdown="1">
 
 - 2026.12: Our paper [FREA](#pub-frea), a multi-source expert benchmark for reaction feasibility verification, is accepted to ICLR 2027 🎉.
+- 2026.12: Our paper [Hygieia](#pub-hygieia), a multi-modal agent for rare disease diagnosis and risk gene prioritization, is accepted to npj Digital Medicine 🎉.
 - 2026.10: Check out our new preprint [MoLRSI](#pub-molrsi), a recursive self-improving AI agent for molecular discovery.
 - 2026.09: Our paper [PhenoAIR](#pub-phenoair) on agentic mechanism of action prediction from Cell Painting profiles is accepted to NeurIPS 2026 🎉.
 - 2026.09: Our paper [SAGA](#pub-saga) is accepted to Nature Machine Intelligence 🎉.
@@ -227,7 +228,7 @@ I also have experience in natural language processing, information extraction, m
 
     <span class='anchor' id='pub-hygieia'></span>
     <li class="publication" data-keywords="agent ai-science">
-      <h3>[Preprint 2026] A Versatile AI Agent for Rare Disease Diagnosis and Risk Gene Prioritization</h3>
+      <h3>[npj Digital Medicine 2026] A Versatile AI Agent for Rare Disease Diagnosis and Risk Gene Prioritization</h3>
       <div class="authors">Tianyu Liu, Wangjie Zheng, Rui Yang, Benny Kai Guo Loo, Hui Zhang, Jeffries Lauran, Jianlei Gu, <strong>Botao Yu</strong>, Weihao Xuan, Kexin Huang, Nan Liu, James Zou, Yonghui Jiang, Hua Xu, Hongyu Zhao</div>
       <div class="description">Hygieia, a multi-modal agent that integrates phenotypes, genetics, and clinical records for rare disease diagnosis and risk gene prioritization, outperforming physicians in expert-validated studies.</div>
       <div class="links">
@@ -508,7 +509,7 @@ I also have experience in natural language processing, information extraction, m
 
 <div class="micro-text">Psst! 🔍 Kudos on your keen eye! Didn't expect anyone to notice this microscopic text. Since you've ventured this far, fancy embarking on a friendship adventure?</div>
 
-*Last updated: December 17, 2026*
+*Last updated: December 20, 2026*
 
 <style>
   #publications ul {
